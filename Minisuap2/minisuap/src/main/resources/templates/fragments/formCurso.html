@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+   <title>Fragments</title>
+</head>
+<body>
+   <div th:fragment="formCurso">
+        <input type="hidden" id="id" th:field="*{id}"/>
+
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" th:field="*{nome}" required/><br><br>
+
+        <label for="codigo">Código:</label>
+        <input type="text" id="codigo" th:field="*{codigo}" required/><br><br>
+
+        <label for="descricao">Descrição:</label>
+        <textarea id="descricao" th:field="*{descricao}"></textarea><br><br>
+
+        <label for="dataCriacao">Data de Criação:</label>
+        <input type="date" id="dataCriacao" th:field="*{dataCriacao}" required/><br><br>
+    </div>
+</body>
+</html>

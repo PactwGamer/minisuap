@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Lista de Alunos</title>
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+	<div th:replace="fragments/barraNavegacao :: navbar"></div>
+	<div th:replace="fragments/message :: message"></div>
+
+	<h2>Lista de Alunos</h2>
+	<table border="1" cellpadding="5" cellspacing="0">
+
+		<thead>
+			<tr>
+				<th>Nome</th>
+				<th>Matrícula</th>
+				<th>Data de nascimento</th>
+				<th>CRE</th>
+				<th>Ações</th>
+
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="aluno : ${alunos}">
+				<td th:text="${aluno.nome}"></td>
+				<td th:text="${aluno.matricula}"></td>
+				<td th:text="${#dates.format(aluno.dataNascimento, 'dd/MM/yyyy')}"></td>
+				<td th:text="${aluno.CRE}"></td>
+				<td>
+				    <a th:href="@{'/aluno/edit/' + ${aluno.id}}">Editar</a> | 
+			        <a th:href="@{'/aluno/delete/' + ${aluno.id}}" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</a>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${disciplina.id} != null ? 'Editar Disciplina' : 'Cadastro de Disciplina'"></title>
+    <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <div th:insert="fragments/barraNavegacao :: navbar"></div>
+
+    <!-- Mensagens -->
+    <div th:insert="fragments/message :: message"></div>
+
+    <h1 th:text="${disciplina.id} != null ? 'Editar Disciplina' : 'Cadastro de Disciplina'"></h1>
+
+    <form th:action="${disciplina.id} != null ? @{/disciplina/update} : @{/disciplina/save}" 
+          th:object="${disciplina}" method="post">
+
+        <!-- Se for edição, mantém o ID oculto -->
+        <input type="hidden" th:if="${disciplina.id} != null" th:field="*{id}"/>
+
+        <label for="idNome">Nome*:</label>
+        <input type="text" id="idNome" th:field="*{nome}" placeholder="Informe o nome da disciplina" required/>
+        <br/><br/>
+
+        <label for="idCodigo">Código*:</label>
+        <input type="text" id="idCodigo" th:field="*{codigo}" placeholder="Informe o código da disciplina" required/>
+        <br/><br/>
+
+        <label for="idCargaHoraria">Carga Horária (h):</label>
+        <input type="number" id="idCargaHoraria" th:field="*{cargaHoraria}" min="1"/>
+        <br/><br/>
+
+        <label for="idCurso">Curso:</label>
+        <select id="idCurso" th:field="*{curso}">
+            <option value="">Selecione</option>
+            <option th:each="curso : ${cursos}" th:value="${curso}" th:text="${curso.nome}"></option>
+        </select>
+        <br/><br/>
+
+        <!-- Botões -->
+        <button type="submit" th:text="${disciplina.id} != null ? 'Salvar Alterações' : 'Salvar'"></button>
+        <a th:href="@{/disciplina/list}"><button type="button">Cancelar</button></a>
+    </form>
+</body>
+</html>

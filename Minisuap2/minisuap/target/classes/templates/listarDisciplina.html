@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lista de Disciplinas</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div th:replace="fragments/barraNavegacao :: navbar"></div>
+    <div th:replace="fragments/message :: message"></div>
+
+    <h2>Lista de Disciplinas</h2>
+    <table border="1" cellpadding="5" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Código</th>
+                <th>Carga Horária</th>
+                <th>Curso</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="disciplina : ${disciplinas}">
+                <td th:text="${disciplina.nome}"></td>
+                <td th:text="${disciplina.codigo}"></td>
+                <td th:text="${disciplina.cargaHoraria} + ' h'"></td>
+                <td th:text="${disciplina.curso != null ? disciplina.curso.nome : '---'}"></td>
+                <td>
+                    <a th:href="@{'/disciplina/edit/' + ${disciplina.id}}">Editar</a> |
+                    <a th:href="@{'/disciplina/delete/' + ${disciplina.id}}" onclick="return confirm('Tem certeza que deseja excluir esta disciplina?')">Excluir</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

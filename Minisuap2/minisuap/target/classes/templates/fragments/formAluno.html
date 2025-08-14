@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+   <title>Fragments</title>
+</head>
+<body>
+   <div th:fragment="formAluno">
+        <input type="hidden" id="id" th:field="*{id}"/>
+
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" th:field="*{nome}" required/><br><br>
+
+        <label for="matricula">Matrícula:</label>
+        <input type="text" id="matricula" th:field="*{matricula}" required/><br><br>
+
+        <label for="curso">Curso:</label>
+        <input type="text" id="curso" th:field="*{curso}"/><br><br>
+   </div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Cadastro de Curso</title>
+    <link href="/css/styles.css" rel="stylesheet">
+    <script src="/js/script.js"></script>
+</head>
+<body>
+    <!-- Insere a navbar -->
+    <div th:insert="fragments/barraNavegacao :: navbar"></div>
+   
+    <!-- Insere as messages -->
+    <div th:insert="fragments/message :: message"></div>
+
+    <h1>Cadastro de Curso</h1>
+   
+    <form th:action="@{/curso/save}" th:object="${curso}" method="post">
+   
+        <label for="idNome">Nome*:</label>
+        <input type="text" id="idNome" th:field="*{nome}" placeholder="Informe o nome do curso" required/>
+        <br/><br/>
+       
+        <label for="idCodigo">Código*:</label>
+        <input type="text" id="idCodigo" th:field="*{codigo}" placeholder="Informe o código do curso" required/>
+        <br/><br/>
+       
+        <label for="idDescricao">Descrição:</label>
+        <textarea id="idDescricao" th:field="*{descricao}" placeholder="Informe a descrição do curso"></textarea>
+        <br/><br/>
+       
+        <label for="idDataCriacao">Data de Criação*:</label>
+        <input type="date" id="idDataCriacao" th:field="*{dataCriacao}" required/>
+        <br/><br/>
+       
+        <!-- Submit Buttons -->
+        <button type="submit">Salvar</button>
+		<button type="submit">Cancelar</button>
+   
+    </form>
+</body>
+</html>

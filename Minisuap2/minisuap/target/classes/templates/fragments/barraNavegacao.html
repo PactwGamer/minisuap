@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+   <title>Fragments</title>
+   <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+   <div th:fragment="navbar" class="menu">
+		<div class="sidenav">
+			<a href="/">Início</a>
+			
+			<button class="dropdown-btn">
+                Cursos &#x25BC;
+			</button>
+			<div class="dropdown-container">
+                <a th:href="@{/curso/form}">Cadastrar Curso</a> <a
+                    th:href="@{/curso/list}">Listar Cursos</a>
+			</div>
+			
+			<button class="dropdown-btn">
+                Disciplinas &#x25BC;
+			</button>
+			<div class="dropdown-container">
+                <a th:href="@{/disciplina/form}">Cadastrar Disciplina</a> <a
+                    th:href="@{/disciplina/list}">Listar Disciplinas</a>
+			</div>
+			
+			<button class="dropdown-btn">
+				Alunos &#x25BC;
+			</button>
+			<div class="dropdown-container">
+				<a th:href="@{/aluno/form}">Cadastrar</a> <a
+					th:href="@{/aluno/list}">Listar</a>
+			</div>
+		</div>
+		<script src="/js/script.js"></script>
+	</div>
+</body>
+</html>
